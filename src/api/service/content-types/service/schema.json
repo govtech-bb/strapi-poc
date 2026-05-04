@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "services",
+  "info": {
+    "singularName": "service",
+    "pluralName": "services",
+    "displayName": "Service"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "description": {
+      "type": "text"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "enumeration",
+      "enum": [
+        "alpha",
+        "beta",
+        "live"
+      ]
+    },
+    "featured": {
+      "type": "boolean"
+    },
+    "publish_date": {
+      "type": "date"
+    },
+    "service_sub_pages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service-sub-page.service-sub-page",
+      "mappedBy": "services"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "services"
+    }
+  }
+}
